@@ -1,0 +1,15 @@
+Deep navy
+#162E40
+RGB 22 46 64
+
+Steel blue
+#6D92A9
+RGB 109 146 169
+
+Sky blue
+#83AEC8
+RGB 131 174 200
+
+Ice blue
+#ACD0E5
+RGB 172 208 229

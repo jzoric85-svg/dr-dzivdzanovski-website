@@ -1,0 +1,17 @@
+# macOS sistemski fajlovi
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Lokalna OpenCode konfiguracija (sadrži API ključ — NIKAD ne commitovati)
+.opencode/
+
+# Interni materijali — ne objavljuju se na sajtu
+reference/
+
+# Razvojni artefakti
+node_modules/
+*.log
+.vscode/
+.idea/
