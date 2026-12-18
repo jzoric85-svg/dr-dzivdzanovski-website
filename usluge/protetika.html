@@ -46,7 +46,19 @@
       </a>
       <nav class="main-nav" aria-label="Glavna navigacija">
         <a class="nav-link" href="../o-doktoru.html">O doktoru</a>
-        <a class="nav-link" href="../usluge.html" aria-current="page">Usluge</a>
+        <div class="nav-item nav-drop-wrap">
+          <a class="nav-link" href="../usluge.html" aria-current="page" aria-haspopup="true" aria-expanded="false">Usluge <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="nav-drop">
+            <a href="../usluge/ortodoncija.html">Ortodoncija — ortopedija vilica</a>
+            <a href="../usluge/preventivna-stomatologija.html">Preventivna i opšta stomatologija</a>
+            <a href="../usluge/estetska-stomatologija.html">Estetska stomatologija</a>
+            <a href="../usluge/implantologija.html">Implantologija</a>
+            <a href="../usluge/protetika.html" aria-current="page">Protetika</a>
+            <a href="../usluge/endodoncija.html">Endodoncija</a>
+            <a href="../usluge/oralna-hirurgija.html">Oralna hirurgija</a>
+            <a class="nav-drop-all" href="../usluge.html">Sve usluge →</a>
+          </div>
+        </div>
         <a class="nav-link" href="../ordinacija.html">Ordinacija</a>
         <a class="nav-link" href="../kontakt.html">Kontakt</a>
         <a class="nav-link" href="../vizit-karta.html">Vizit karta</a>
@@ -61,7 +73,19 @@
   <nav class="mobile-menu" id="mobilni-meni" aria-label="Mobilna navigacija" aria-hidden="true" inert>
     <a href="../index.html">Početna</a>
     <a href="../o-doktoru.html">O doktoru</a>
-    <a href="../usluge.html">Usluge</a>
+    <div class="mm-row">
+      <a href="../usluge.html">Usluge</a>
+      <button class="mm-sub-btn" type="button" aria-expanded="false" aria-controls="mm-usluge" aria-label="Prikaži listu usluga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+    <div class="mm-sub" id="mm-usluge" hidden>
+      <a href="../usluge/ortodoncija.html">Ortodoncija — ortopedija vilica</a>
+      <a href="../usluge/preventivna-stomatologija.html">Preventivna i opšta stomatologija</a>
+      <a href="../usluge/estetska-stomatologija.html">Estetska stomatologija</a>
+      <a href="../usluge/implantologija.html">Implantologija</a>
+      <a href="../usluge/protetika.html" aria-current="page">Protetika</a>
+      <a href="../usluge/endodoncija.html">Endodoncija</a>
+      <a href="../usluge/oralna-hirurgija.html">Oralna hirurgija</a>
+    </div>
     <a href="../ordinacija.html">Ordinacija</a>
     <a href="../kontakt.html">Kontakt</a>
     <a href="../vizit-karta.html">Digitalna vizit karta</a>
@@ -89,7 +113,7 @@
       <div class="container content-narrow">
 
         <h2 data-reveal>Šta podrazumeva i kome je namenjena</h2>
-        <div data-reveal><p>Protetika obuhvata izradu krunica, mostova i proteza kojima se nadoknađuju oštećeni ili izgubljeni zubi. Savremeni materijali, poput cirkonije i keramike, omogućavaju izuzetnu estetiku i dugotrajnost.</p><p>Svaki rad izrađuje se individualno, uz precizne otiske i probe pre konačnog postavljanja.</p></div>
+        <div data-reveal><p>Protetika obuhvata izradu krunica, mostova i proteza kojima se nadoknađuju oštećeni ili izgubljeni zubi. Svako protetsko rešenje planiramo individualno, uz savremene materijale poput cirkonije i keramike koji omogućavaju estetiku i dugotrajnost.</p><p>Svaki rad izrađuje se individualno, uz precizne otiske i probe pre konačnog postavljanja.</p></div>
         <ul data-reveal>          <li>Velika oštećenja zuba koja se ne mogu rešiti plombom</li>
           <li>Nedostajući zubi — potreba za mostom ili protezom</li>
           <li>Zamena starih, neestetskih radova</li>

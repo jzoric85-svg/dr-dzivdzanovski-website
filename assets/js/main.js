@@ -50,6 +50,51 @@
     });
   }
 
+  /* ---------- Usluge: podlista u mobilnom meniju ---------- */
+  var subBtn = document.querySelector(".mm-sub-btn");
+  var subList = document.getElementById("mm-usluge");
+  if (subBtn && subList) {
+    subBtn.addEventListener("click", function () {
+      var open = subList.hidden;
+      subList.hidden = !open;
+      subBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  /* ---------- Usluge: padajući meni (hover / fokus / dodir) ---------- */
+  var dropWrap = document.querySelector(".nav-drop-wrap");
+  if (dropWrap) {
+    var dropLink = dropWrap.querySelector(".nav-link");
+    function setDrop(open) {
+      dropWrap.classList.toggle("open", open);
+      dropLink.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    dropWrap.addEventListener("mouseenter", function () { setDrop(true); });
+    dropWrap.addEventListener("mouseleave", function () { setDrop(false); });
+    dropWrap.addEventListener("focusin", function () { setDrop(true); });
+    dropWrap.addEventListener("focusout", function (e) {
+      if (!dropWrap.contains(e.relatedTarget)) setDrop(false);
+    });
+    /* Dodirni ekran bez hovera: prvi dodir otvara, drugi vodi na stranicu */
+    if (window.matchMedia("(hover: none)").matches) {
+      dropLink.addEventListener("click", function (e) {
+        if (!dropWrap.classList.contains("open")) {
+          e.preventDefault();
+          setDrop(true);
+        }
+      });
+      document.addEventListener("click", function (e) {
+        if (!dropWrap.contains(e.target)) setDrop(false);
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && dropWrap.classList.contains("open")) {
+        setDrop(false);
+        dropLink.blur();
+      }
+    });
+  }
+
   /* ---------- Reveal pri skrolovanju ---------- */
   var revealEls = document.querySelectorAll("[data-reveal]");
   if (reducedMotion || !("IntersectionObserver" in window)) {
@@ -352,4 +397,71 @@
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });
+
+  /* ---------- Leteće zubići uz ivice strane (dekoracija) ---------- */
+  if (!reducedMotion) {
+    var layer = document.createElement("div");
+    layer.className = "tooth-fly-layer";
+    layer.setAttribute("aria-hidden", "true");
+    document.body.appendChild(layer);
+
+    var FILLS = ["#FFFFFF", "#EAF4FA", "#D6E8F3", "#C4DDEC"];
+    var live = 0;
+
+    function toothSVG(crown) {
+      var fill = FILLS[Math.floor(Math.random() * FILLS.length)];
+      return (
+        '<svg viewBox="0 0 24 26" xmlns="http://www.w3.org/2000/svg">' +
+        (crown
+          ? '<path d="M8 4.6 9.6 1.6 12 3.8 14.4 1.6 16 4.6 15.3 6.6 8.7 6.6Z" fill="#F2C14E" stroke="#C9962E" stroke-width=".6" stroke-linejoin="round"/>'
+          : "") +
+        '<path d="M12 ' + (crown ? "5.4" : "3") +
+        'C8 5.4 5 7.9 5 11.4c0 2.5 1 4 1.6 6.5.5 2 .7 5.5 2.4 5.5 1.6 0 1.3-3.5 3-3.5s1.4 3.5 3 3.5c1.7 0 1.9-3.5 2.4-5.5.6-2.5 1.6-4 1.6-6.5C19 7.9 16 5.4 12 5.4Z" ' +
+        'fill="' + fill + '" stroke="#6D92A9" stroke-width="1" stroke-linejoin="round"/>' +
+        '<g class="tf-eyes" fill="#162E40"><circle cx="9.6" cy="12" r=".95"/><circle cx="14.4" cy="12" r=".95"/></g>' +
+        '<circle cx="8" cy="14.2" r="1" fill="rgba(226,148,148,.45)"/><circle cx="16" cy="14.2" r="1" fill="rgba(226,148,148,.45)"/>' +
+        '<path d="M9.7 14.6c.9 1.1 3.7 1.1 4.6 0" fill="none" stroke="#162E40" stroke-width=".9" stroke-linecap="round"/>' +
+        "</svg>"
+      );
+    }
+
+    function spawnTooth() {
+      var small = window.innerWidth <= 900;
+      if (document.hidden || live >= (small ? 2 : 3)) return;
+      var el = document.createElement("span");
+      el.className = "tooth-fly";
+      var size = small ? 18 + Math.random() * 8 : 30 + Math.random() * 16;
+      var leftSide = Math.random() < 0.5;
+      var lane = small ? 1 + Math.random() * 4 : 1.5 + Math.random() * 5.5;
+      el.style.left = leftSide ? lane + "vw" : "auto";
+      el.style.right = leftSide ? "auto" : lane + "vw";
+      el.style.width = size + "px";
+      el.style.opacity = small ? 0.4 : 0.75;
+      var dur = 15 + Math.random() * 9;
+      el.style.animationDuration = dur + "s";
+      var bob = document.createElement("span");
+      bob.className = "tooth-bob";
+      bob.style.animationDuration = 1.8 + Math.random() * 1.4 + "s";
+      bob.innerHTML = toothSVG(Math.random() < 0.25);
+      el.appendChild(bob);
+      live++;
+      el.addEventListener("animationend", function () {
+        el.remove();
+        live--;
+      });
+      layer.appendChild(el);
+    }
+
+    function schedule() {
+      var small = window.innerWidth <= 900;
+      var wait = small ? 8000 + Math.random() * 5000 : 5000 + Math.random() * 4000;
+      setTimeout(function () {
+        spawnTooth();
+        schedule();
+      }, wait);
+    }
+    setTimeout(spawnTooth, 1400);
+    setTimeout(spawnTooth, 3200);
+    schedule();
+  }
 })();
