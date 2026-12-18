@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Dživdžanovski;;;Dr.;
+FN:Dr. Dživdžanovski
+ORG:Stomatološka ordinacija Dr. Dživdžanovski
+TITLE:Stomatolog
+TEL;TYPE=CELL,VOICE:+381641931903
+EMAIL;TYPE=WORK:sdzivdzanovski@drdzivdzanovski.com
+ADR;TYPE=WORK:;;Toplice Milana 7;Pančevo;;26000;Srbija
+GEO:44.8794695;20.6408441
+URL:https://drdzivdzanovski.com
+NOTE:Svaki osmeh ima svoju priču. Zakazivanje: +381 64 1931903
+END:VCARD

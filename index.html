@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Dr. Dživdžanovski — Stomatolog Pančevo | Svaki osmeh ima svoju priču</title>
+  <title>Dr. Dživdžanovski — Stomatolog Pančevo | Zakažite pregled</title>
   <meta name="description" content="Stomatološka ordinacija Dr. Dživdžanovskog u Pančevu — prevencija, estetska stomatologija, implantologija i protetika. Lični pristup svakom pacijentu. Zakažite pregled.">
   <link rel="canonical" href="https://drdzivdzanovski.com/">
 
@@ -88,6 +88,7 @@
         <a class="nav-link" href="usluge.html">Usluge</a>
         <a class="nav-link" href="ordinacija.html">Ordinacija</a>
         <a class="nav-link" href="kontakt.html">Kontakt</a>
+        <a class="nav-link" href="vizit-karta.html">Vizit karta</a>
         <a class="btn btn-primary" href="kontakt.html#zakazivanje">Zakažite pregled</a>
       </nav>
       <button class="nav-toggle" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="mobilni-meni">
@@ -96,15 +97,16 @@
     </div>
   </header>
 
-  <nav class="mobile-menu" id="mobilni-meni" aria-label="Mobilna navigacija" aria-hidden="true">
+  <nav class="mobile-menu" id="mobilni-meni" aria-label="Mobilna navigacija" aria-hidden="true" inert>
     <a href="index.html">Početna</a>
     <a href="o-doktoru.html">O doktoru</a>
     <a href="usluge.html">Usluge</a>
     <a href="ordinacija.html">Ordinacija</a>
     <a href="kontakt.html">Kontakt</a>
+    <a href="vizit-karta.html">Digitalna vizit karta</a>
     <a href="kontakt.html#zakazivanje">Zakažite pregled →</a>
     <div class="menu-foot">
-      <a href="tel:+381641931903">+381 64 1931903</a><br>
+      <a href="tel:+381641931903">+381&nbsp;64&nbsp;1931903</a><br>
       <a href="mailto:sdzivdzanovski@drdzivdzanovski.com">sdzivdzanovski@drdzivdzanovski.com</a>
     </div>
   </nav>
@@ -304,11 +306,11 @@
           </a>
         </div>
         <div class="gallery-grid">
-          <button class="gallery-item" type="button" data-lightbox="media/designs/clinic_interior.webp" data-reveal style="--reveal-delay:.05s" aria-label="Uvećaj fotografiju ordinacije">
+          <button class="gallery-item" type="button" data-lightbox="media/designs/clinic_interior.webp" data-reveal style="--reveal-delay:.05s" aria-label="Tretman prostor — uvećaj fotografiju">
             <img src="media/designs/clinic_interior.webp" alt="Savremena stomatološka ordinacija — tretman prostor" width="1643" height="957" loading="lazy" decoding="async">
             <span class="caption">Tretman prostor</span>
           </button>
-          <button class="gallery-item" type="button" data-lightbox="media/designs/waiting_room.webp" data-reveal style="--reveal-delay:.15s" aria-label="Uvećaj fotografiju čekaonice">
+          <button class="gallery-item" type="button" data-lightbox="media/designs/waiting_room.webp" data-reveal style="--reveal-delay:.15s" aria-label="Čekaonica — uvećaj fotografiju">
             <img src="media/designs/waiting_room.webp" alt="Prijatna čekaonica ordinacije" width="2400" height="1400" loading="lazy" decoding="async">
             <span class="caption">Čekaonica</span>
           </button>
@@ -328,21 +330,21 @@
           <!-- PLACEHOLDER: recenzije su ilustrativne — zameniti stvarnim iskustvima uz saglasnost pacijenata -->
           <div class="slider" data-slider>
             <div class="slide active">
-              <div class="stars" aria-label="Ocena 5 od 5">★★★★★</div>
+              <div class="stars" role="img" aria-label="Ocena 5 od 5">★★★★★</div>
               <blockquote>„Prvi put da se kod stomatologa osećam potpuno opušteno. Sve mi je objašnjeno unapred, bez ikakvog pritiska.”</blockquote>
               <cite>— M. J., pacijentkinja <em>(ilustrativna recenzija)</em></cite>
             </div>
             <div class="slide">
-              <div class="stars" aria-label="Ocena 5 od 5">★★★★★</div>
+              <div class="stars" role="img" aria-label="Ocena 5 od 5">★★★★★</div>
               <blockquote>„Doktor koji sluša. Plan terapije je bio jasan od prvog dana, a rezultat je prevazišao očekivanja.”</blockquote>
               <cite>— N. S., pacijent <em>(ilustrativna recenzija)</em></cite>
             </div>
             <div class="slide">
-              <div class="stars" aria-label="Ocena 5 od 5">★★★★★</div>
+              <div class="stars" role="img" aria-label="Ocena 5 od 5">★★★★★</div>
               <blockquote>„Uvek isti doktor, uvek posvećen. Preporuka za celu porodicu.”</blockquote>
               <cite>— A. P., pacijentkinja <em>(ilustrativna recenzija)</em></cite>
             </div>
-            <div class="slider-nav" aria-label="Izbor recenzije"></div>
+            <div class="slider-nav" role="group" aria-label="Izbor recenzije"></div>
           </div>
         </div>
       </div>
@@ -359,7 +361,7 @@
           <a class="btn btn-light" href="kontakt.html#zakazivanje">Zakažite pregled</a>
           <a class="btn btn-outline-light" href="tel:+381641931903">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
-            +381 64 1931903
+            +381&nbsp;64&nbsp;1931903
           </a>
         </div>
       </div>
@@ -375,7 +377,7 @@
             <ul class="contact-lines">
               <li>
                 <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
-                <div><b>Telefon</b><a href="tel:+381641931903">+381 64 1931903</a></div>
+                <div><b>Telefon</b><a href="tel:+381641931903">+381&nbsp;64&nbsp;1931903</a></div>
               </li>
               <li>
                 <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
@@ -391,6 +393,11 @@
               </li>
             </ul>
           </div>
+          <a class="vc-teaser" href="vizit-karta.html">
+            <span class="vc-teaser-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16.5c.6-1.5 4.4-1.5 5 0M14 9.5h5M14 13h5"/></svg></span>
+            <span class="vc-teaser-txt"><b>Digitalna vizit karta</b><small>Sačuvajte moj kontakt u telefon — jednim dodirom.</small></span>
+            <span class="vc-teaser-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
         <div class="map-wrap" data-reveal="right">
           <div class="map-consent" data-map="https://maps.google.com/maps?q=Toplice%20Milana%207%2C%20Pan%C4%8Devo&amp;z=17&amp;output=embed">
@@ -425,12 +432,13 @@
             <li><a href="usluge.html">Usluge</a></li>
             <li><a href="ordinacija.html">Ordinacija</a></li>
             <li><a href="kontakt.html">Kontakt</a></li>
+
           </ul>
         </div>
         <div>
           <h3>Kontakt</h3>
           <ul>
-            <li><a href="tel:+381641931903">+381 64 1931903</a></li>
+            <li><a href="tel:+381641931903">+381&nbsp;64&nbsp;1931903</a></li>
             <li><a href="mailto:sdzivdzanovski@drdzivdzanovski.com">sdzivdzanovski@drdzivdzanovski.com</a></li>
             <li>Toplice Milana 7, Pančevo</li>
             <li>Pon–Pet: 09–17h</li>

@@ -39,6 +39,10 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+@supports (overflow-x: clip) {
+  html, body { overflow-x: clip; }
 }
 
 body {
@@ -70,7 +74,7 @@ h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); }
 h3 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); }
 
 p { margin: 0 0 1.1em; }
-a { color: var(--steel); text-decoration: none; transition: color .25s var(--ease-out); }
+a { color: var(--steel-ink); text-decoration: none; transition: color .25s var(--ease-out); }
 a:hover { color: var(--navy); }
 
 ::selection { background: var(--ice); color: var(--navy); }
@@ -384,6 +388,11 @@ a:hover { color: var(--navy); }
 [data-reveal="scale"] { transform: scale(.92); }
 [data-reveal].revealed { opacity: 1; transform: none; }
 
+/* Na mobilnom: bez horizontalnog pomeranja (sprečava overflow tokom animacije) */
+@media (max-width: 900px) {
+  [data-reveal="left"], [data-reveal="right"] { transform: translateY(34px); }
+}
+
 /* ============================================================
    O DOKTORU
    ============================================================ */
@@ -691,9 +700,12 @@ a:hover { color: var(--navy); }
    ============================================================ */
 .page-hero {
   position: relative; padding: 9.5rem 0 4rem;
+  min-height: 100svh;
+  display: flex; align-items: center;
   background: linear-gradient(160deg, var(--ice-soft) 0%, var(--paper) 70%);
   overflow: hidden;
 }
+
 .page-hero .tooth-watermark {
   position: absolute; right: clamp(1rem, 7vw, 7rem);
   top: 0; bottom: 0; margin-block: auto; height: fit-content;
@@ -725,7 +737,7 @@ a:hover { color: var(--navy); }
   .page-hero::after { display: none; }
 }
 .breadcrumbs { font-size: .85rem; color: var(--ink-soft); margin-bottom: 1.2rem; }
-.breadcrumbs a { color: var(--steel); font-weight: 600; }
+.breadcrumbs a { color: var(--steel-ink); font-weight: 600; }
 .breadcrumbs span[aria-current] { color: var(--navy); font-weight: 700; }
 
 .content-narrow { max-width: 760px; }
@@ -733,6 +745,7 @@ a:hover { color: var(--navy); }
 .content-narrow h2:first-child { margin-top: 0; }
 .content-narrow ul { padding-left: 1.3rem; }
 .content-narrow li { margin-bottom: .5rem; }
+.content-narrow p a, .content-narrow li a { text-decoration: underline; }
 
 .timeline { list-style: none; margin: 2rem 0; padding: 0; position: relative; }
 .timeline::before {
@@ -846,4 +859,100 @@ a:hover { color: var(--navy); }
   [data-reveal] { opacity: 1; transform: none; }
   .marquee-track { animation: none; }
   .grain { display: none; }
+}
+/* ============================================================
+   DIGITALNA VIZIT KARTA
+   ============================================================ */
+.visit-card {
+  position: relative; max-width: 480px; margin-inline: auto;
+  background: linear-gradient(160deg, #1D3D55 0%, var(--navy) 55%, #10222F 100%);
+  border: 1px solid rgba(172, 208, 229, .28);
+  border-radius: 26px;
+  box-shadow: 0 30px 70px -20px rgba(22, 46, 64, .55);
+  padding: 2.4rem 1.8rem 2rem;
+  color: #fff; text-align: center; overflow: hidden;
+}
+.visit-card::before {
+  content: ""; position: absolute; inset: -40% -30% auto;
+  height: 70%; background: radial-gradient(ellipse at 50% 0%, rgba(172, 208, 229, .22), transparent 70%);
+  pointer-events: none;
+}
+.visit-card .vc-logo { width: 108px; height: auto; margin: 0 auto .9rem; filter: drop-shadow(0 10px 24px rgba(0,0,0,.35)); }
+.visit-card .vc-name { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; letter-spacing: .01em; }
+.visit-card .vc-role { color: var(--ice); font-size: .9rem; letter-spacing: .18em; text-transform: uppercase; margin: .25rem 0 .4rem; }
+.visit-card .vc-quote { color: rgba(255,255,255,.75); font-size: .92rem; font-style: italic; margin-bottom: 1.5rem; }
+.vc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.vc-btn {
+  display: flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: 52px; padding: .8rem .6rem;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(172,208,229,.3);
+  border-radius: 14px; color: #fff; font-weight: 700; font-size: .92rem;
+  transition: background .25s var(--ease-out), transform .25s var(--ease-out);
+}
+.vc-btn:hover { background: rgba(172,208,229,.2); transform: translateY(-2px); color: #fff; }
+.vc-btn svg { width: 20px; height: 20px; flex: none; }
+.vc-btn.vc-save {
+  grid-column: 1 / -1;
+  background: linear-gradient(120deg, var(--sky), var(--steel));
+  border: 0; color: var(--navy); font-size: 1rem;
+}
+.vc-btn.vc-save:hover { filter: brightness(1.08); color: var(--navy); }
+.vc-qr {
+  margin: 1.6rem auto 0; width: fit-content;
+  background: #fff; border-radius: 16px; padding: .8rem;
+}
+.vc-qr img { display: block; width: 148px; height: 148px; }
+.vc-qr-note { color: rgba(255,255,255,.6); font-size: .8rem; margin-top: .7rem; }
+.vc-share { margin-top: 1.2rem; }
+@media (max-width: 380px) {
+  .vc-actions { grid-template-columns: 1fr; }
+}
+
+/* CTA strip: dve akcije (pregled + vizit karta) */
+.cta-actions { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+@media (max-width: 640px) {
+  .cta-actions { justify-content: flex-start; }
+}
+
+/* Teaser: digitalna vizit karta (kontakt sekcije) */
+.vc-teaser {
+  display: flex; align-items: center; gap: 1rem; margin-top: 1.2rem;
+  padding: 1rem 1.2rem; border-radius: 18px;
+  background: linear-gradient(130deg, #1D3D55, var(--navy) 70%);
+  color: #fff; position: relative; overflow: hidden;
+  box-shadow: 0 14px 34px -14px rgba(22, 46, 64, .5);
+  transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+.vc-teaser::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(172, 208, 229, .18) 50%, transparent 70%);
+  transform: translateX(-100%); transition: transform .7s var(--ease-out);
+}
+.vc-teaser:hover { transform: translateY(-3px); color: #fff; box-shadow: 0 20px 44px -14px rgba(22, 46, 64, .6); }
+.vc-teaser:hover::after { transform: translateX(100%); }
+.vc-teaser-ico {
+  flex: none; width: 42px; height: 42px; border-radius: 12px;
+  background: rgba(172, 208, 229, .15); border: 1px solid rgba(172, 208, 229, .3);
+  display: grid; place-items: center;
+}
+.vc-teaser-ico svg { width: 22px; height: 22px; color: var(--ice); }
+.vc-teaser-txt { display: flex; flex-direction: column; line-height: 1.3; }
+.vc-teaser-txt b { font-size: .98rem; }
+.vc-teaser-txt small { color: rgba(255, 255, 255, .7); font-size: .82rem; }
+.vc-teaser-arrow { margin-left: auto; color: var(--ice); font-size: 1.2rem; transition: transform .3s var(--ease-out); }
+.vc-teaser:hover .vc-teaser-arrow { transform: translateX(4px); }
+
+/* Skrolujte indikator na svim podstranicama (vidljiv i na mobilnom — kompaktan hero) */
+.page-hero .scroll-hint { bottom: 1rem; z-index: 1; }
+@media (max-width: 900px) {
+  .page-hero { padding-bottom: 4.6rem; }
+  .page-hero .scroll-hint { display: flex; }
+}
+
+/* Navigacija sa 5 linkova: zbijeniji razmak na srednjim širinama */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .main-nav { gap: 1.05rem; }
+  .main-nav a.nav-link { font-size: .88rem; }
+  .main-nav .btn { padding: .7rem 1.15rem; font-size: .85rem; }
 }

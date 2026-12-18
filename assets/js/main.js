@@ -27,24 +27,24 @@
   var toggle = document.querySelector(".nav-toggle");
   var menu = document.querySelector(".mobile-menu");
   if (toggle && menu) {
-    toggle.addEventListener("click", function () {
-      var open = document.body.classList.toggle("nav-open");
+    /* inert: dok je meni zatvoren, linkovi nisu fokusabilni (a11y) */
+    menu.inert = true;
+    function setMenu(open) {
+      document.body.classList.toggle("nav-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       menu.setAttribute("aria-hidden", open ? "false" : "true");
+      menu.inert = !open;
       document.body.style.overflow = open ? "hidden" : "";
+    }
+    toggle.addEventListener("click", function () {
+      setMenu(!document.body.classList.contains("nav-open"));
     });
     menu.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        document.body.classList.remove("nav-open");
-        toggle.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
-      }
+      if (e.target.tagName === "A") setMenu(false);
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && document.body.classList.contains("nav-open")) {
-        document.body.classList.remove("nav-open");
-        toggle.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
+        setMenu(false);
         toggle.focus();
       }
     });
