@@ -1,8 +1,8 @@
 BEGIN:VCARD
 VERSION:3.0
-N:Dživdžanovski;;;Dr.;
-FN:Dr. Dživdžanovski
-ORG:Stomatološka ordinacija Dr. Dživdžanovski
+N:Dživdžanovski;;;Dr;
+FN:Dr Dživdžanovski
+ORG:Stomatološka ordinacija Dr Dživdžanovski
 TITLE:Stomatolog
 TEL;TYPE=CELL,VOICE:+381641931903
 EMAIL;TYPE=WORK:sdzivdzanovski@drdzivdzanovski.com
